@@ -31,6 +31,30 @@
 
 :root {
   color-scheme: light dark;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-on-frame) var(--color-frame);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Navigateurs sans scrollbar-color (Safari) */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-frame);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-on-frame);
+  }
 }
 
 @layer components {
