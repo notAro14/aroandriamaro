@@ -9,6 +9,10 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.aroandriamaro.com",
+  // Le blog est devenu la page d'accueil
+  redirects: {
+    "/blog": "/",
+  },
   integrations: [expressiveCode({
     themes: ["dracula"],
     plugins: [pluginLineNumbers()],

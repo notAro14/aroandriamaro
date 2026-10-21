@@ -4,9 +4,8 @@ import avatar from '../assets/avatar.png';
 
 const path = Astro.url.pathname;
 const links = [
-  { href: "/", label: "Accueil", current: path === "/" },
-  { href: "/blog/", label: "Blog", current: path.startsWith("/blog") || path.startsWith("/posts") },
-  { href: "/tags/", label: "Tags", current: path.startsWith("/tags") },
+  { href: "/", label: "Blog", current: !path.startsWith("/a-propos") },
+  { href: "/a-propos/", label: "À propos", current: path.startsWith("/a-propos") },
 ];
 ---
 

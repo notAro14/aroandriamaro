@@ -7,7 +7,7 @@ export async function GET(context) {
     stylesheet: "/styles/rss.xsl",
     xmlns: { atom: "http://www.w3.org/2005/Atom" },
     title: "Aro Andriamaro | Blog",
-    description: "Blog sur le développement web et d'autres trucs.",
+    description: "La tech, les jeux vidéo et d'autres trucs, par un dév TypeScript full stack à Lyon.",
     site: context.site,
     items: posts.map((post) => ({
       title: post.title,

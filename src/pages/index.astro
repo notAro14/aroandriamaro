@@ -1,25 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
+import PostList from "../components/PostList.astro";
 import Sheet from "../components/Sheet.astro";
+import { getAllPosts } from "../lib/blog";
+const allPosts = await getAllPosts();
 ---
 
-<BaseLayout pageTitle="Aro Andriamaro">
-  <PageHero title="Salut, moi c'est Aro." />
+<BaseLayout pageTitle="Aro Andriamaro | Blog" description="Le blog d'Aro Andriamaro, dév TypeScript full stack à Lyon : la tech, les jeux vidéo et d'autres trucs.">
+  <PageHero title="Blog" labels={[{ text: `${allPosts.length} articles` }]} />
   <Sheet>
-    <div class="prose prose-lg max-w-[68ch] mx-auto px-5 py-10">
-      <p>
-        Je suis <em>développeur web</em> basé à <em>Lyon</em>. J'écris des
-        <a href="/blog/">articles sur le dev web</a> et d'autres trucs.
-      </p>
-
-      <p>
-        Je construis en ce moment <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://app.cosyreader.com">Cosy Reader</a
-        >, une plateforme pour lire du contenu sur internet.
-      </p>
-    </div>
+    <PostList posts={allPosts} />
   </Sheet>
 </BaseLayout>

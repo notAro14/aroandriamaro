@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Sheet from "../components/Sheet.astro";
+---
+
+<BaseLayout
+  pageTitle="Aro Andriamaro | À propos"
+  description="Aro Andriamaro, dév TypeScript full stack à Lyon. J'essaie de faire marcher des SaaS en solo, dont Cosy Reader, une app de lecture pour faire de la veille au calme."
+>
+  <PageHero
+    title="Yo, c'est Aro."
+    labels={[{ text: "Full stack" }, { text: "Lyon" }]}
+  />
+  <Sheet>
+    <div class="prose prose-lg max-w-[68ch] mx-auto px-5 py-10">
+      <p>
+        Je suis <strong>dév TypeScript full stack</strong>, basé à <strong
+          >Lyon</strong
+        > (69 la trik). Sur mon temps libre, j&apos;essaie de faire marcher des SaaS
+        en solo.
+      </p>
+
+      <p>
+        En ce moment, je dév <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://app.cosyreader.com">Cosy Reader</a
+        > : une app de lecture pour faire de la veille au calme.
+      </p>
+
+      <p>
+        Sur ce site, j'écris sur la tech, les jeux vidéo et d'autres quetru.
+      </p>
+
+      <p>
+        Pour me suivre : le <a href="/rss.xml">flux RSS</a> ou <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://bsky.app/profile/aroandriamaro.com">Bluesky</a
+        >. Pour parler d'un projet : <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.linkedin.com/in/aroandria">LinkedIn</a
+        >.
+      </p>
+    </div>
+  </Sheet>
+</BaseLayout>
