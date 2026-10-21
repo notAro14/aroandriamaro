@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+// Image locale (articles MDX, optimisée) ou distante (Ghost, servie telle quelle)
+type Props = { src: ImageMetadata | string; alt: string; caption?: string | null };
+
+const { src, alt, caption } = Astro.props;
+const imageClass = "block w-full h-auto max-h-110 object-cover";
+---
+
+<figure class="border-b-3 border-stripe-a">
+  {
+    typeof src === "string" ? (
+      <img class={imageClass} src={src} alt={alt} loading="eager" />
+    ) : (
+      <Image class={imageClass} src={src} alt={alt} width={1440} loading="eager" />
+    )
+  }
+  {caption && <figcaption class="px-4 py-2 text-[0.8125rem] text-muted text-right" set:html={caption} />}
+</figure>

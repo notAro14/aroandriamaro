@@ -6,16 +6,17 @@ type Props = { post: BlogPost };
 const { post } = Astro.props;
 ---
 
-<article class="flex flex-col sm:flex-row sm:gap-4">
-  <time class="shrink-0 sm:w-32 tabular-nums" datetime={post.pubDate.toISOString()}>
-    {post.pubDate.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" })}
-  </time>
-  <div class="flex flex-col gap-1">
-    <h2>
-      <a class="link link-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" href={post.href}
-        >{post.title}</a
-      >
-    </h2>
-    {post.excerpt && <p class="text-sm opacity-80 line-clamp-2">{post.excerpt}</p>}
-  </div>
+<article>
+  <a
+    href={post.href}
+    class="flex flex-col gap-1 sm:flex-row sm:gap-6 px-5 py-5 transition-colors duration-150 ease-out hover:bg-mark motion-reduce:transition-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ink"
+  >
+    <time class="shrink-0 sm:w-32 pt-1 text-[0.8125rem] font-bold uppercase tracking-[0.06em] tabular-nums text-muted" datetime={post.pubDate.toISOString()}>
+      {post.pubDate.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" })}
+    </time>
+    <div class="flex flex-col gap-1">
+      <h2 class="font-condensed text-2xl leading-tight tracking-[-0.02em]">{post.title}</h2>
+      {post.excerpt && <p class="text-muted line-clamp-2">{post.excerpt}</p>}
+    </div>
+  </a>
 </article>

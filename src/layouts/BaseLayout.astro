@@ -1,5 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/bricolage-grotesque/standard.css";
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -10,19 +12,8 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="theme-color" content="#5c7f67" />
-    <script is:inline>
-      function applyTheme() {
-        const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', dark ? 'dracula' : 'garden');
-        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#282a36' : '#5c7f67');
-      }
-      applyTheme();
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
-      document.addEventListener('astro:page-load', applyTheme);
-    </script>
+    <meta name="theme-color" content="#ffd60a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)" />
 <link
       rel="alternate"
       type="application/rss+xml"
@@ -47,12 +38,14 @@ const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:type" content="website" />
     <ClientRouter />
   </head>
-  <body>
-    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-2 focus:bg-primary focus:text-primary-content">Aller au contenu</a>
-    <main id="content" class="p-4 max-w-prose mx-auto prose dark:prose-invert">
-      <Navigation />
+  <body class="min-h-dvh flex flex-col bg-frame text-on-frame font-sans antialiased">
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-2 focus:bg-on-frame focus:text-frame">Aller au contenu</a>
+    <div class="tape" aria-hidden="true"></div>
+    <Navigation />
+    <main id="content" class="flex-1 px-4">
       <slot />
-      <Footer />
     </main>
+    <Footer />
+    <div class="tape" aria-hidden="true"></div>
   </body>
 </html>

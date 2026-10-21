@@ -1,9 +1,4 @@
 /* Cartes de l'éditeur Ghost (Koenig) présentes dans post.html */
-.kg-card img {
-  margin-inline: auto;
-  border-radius: var(--radius-lg);
-}
-
 .kg-card figcaption {
   text-align: center;
 }
@@ -30,8 +25,7 @@
   display: flex;
   gap: 1rem;
   padding: 1rem;
-  border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
+  border: 3px solid var(--color-stripe-a);
   text-decoration: none;
 }
 
@@ -41,13 +35,13 @@
 }
 
 .kg-bookmark-title {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .kg-bookmark-description,
 .kg-bookmark-metadata {
   font-size: 0.875em;
-  opacity: 0.8;
+  color: var(--color-muted);
 }
 
 .kg-bookmark-icon,

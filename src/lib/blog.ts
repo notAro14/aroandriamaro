@@ -30,3 +30,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     })),
   ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 }
+
+export function readingTime(text: string): number {
+  return Math.max(1, Math.round(text.split(/\s+/).length / 200));
+}

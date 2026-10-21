@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import PostLayout from "../../layouts/PostLayout.astro";
+import { readingTime } from "../../lib/blog";
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection("posts");
@@ -12,8 +13,18 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const { title, description, pubDate, lang, image, tags } = entry.data;
 ---
 
-<PostLayout frontmatter={entry.data}>
+<PostLayout
+  title={title}
+  description={description}
+  pubDate={pubDate}
+  readingTime={readingTime(entry.body ?? "")}
+  lang={lang}
+  ogImage={new URL(image.url.src, Astro.site).href}
+  cover={{ src: image.url, alt: image.alt, caption: image.caption ?? image.alt }}
+  tags={tags}
+>
   <Content />
 </PostLayout>

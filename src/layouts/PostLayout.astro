@@ -1,45 +1,53 @@
 ---
-import AppImage from "../components/AppImage.astro";
+import type { ComponentProps } from "astro/types";
 import BaseLayout from "./BaseLayout.astro";
-const { frontmatter } = Astro.props;
-const ogImage = new URL(frontmatter.image.url.src, Astro.site).href;
+import Cover from "../components/Cover.astro";
+import PageHero from "../components/PageHero.astro";
+import Sheet from "../components/Sheet.astro";
+import TagList from "../components/TagList.astro";
+
+type Props = {
+  title: string;
+  metaTitle?: string | null;
+  description?: string | null;
+  pubDate: Date;
+  readingTime: number;
+  lang?: string;
+  ogImage?: string;
+  canonical?: string;
+  cover?: ComponentProps<typeof Cover>;
+  tags?: string[];
+};
+
+const { title, metaTitle, description, pubDate, readingTime, lang, ogImage, canonical, cover, tags = [] } = Astro.props;
 ---
 
 <BaseLayout
-  pageTitle={frontmatter.title}
-  lang={frontmatter.lang}
-  description={frontmatter.description}
+  pageTitle={metaTitle ?? title}
+  lang={lang}
+  description={description}
   ogImage={ogImage}
+  canonical={canonical}
 >
   <article>
-    <time class="text-xs tabular-nums" datetime={frontmatter.pubDate}
-      >{
-        new Date(frontmatter.pubDate).toLocaleDateString("fr-FR", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        })
-      }</time
-    >
-    <h1>{frontmatter.title}</h1>
-
-    <AppImage
-      class="max-w-full mx-auto mt-6"
-      src={frontmatter.image.url}
-      alt={frontmatter.image.alt}
-      caption={frontmatter.image.caption ?? frontmatter.image.alt}
-      loading="eager"
+    <PageHero
+      title={title}
+      labels={[
+        {
+          text: pubDate.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" }),
+          datetime: pubDate.toISOString(),
+        },
+        { text: `${readingTime} min` },
+      ]}
     />
-
-    <slot />
-    <ul class="flex flex-wrap gap-2 not-prose mt-12">
-      {
-        frontmatter.tags.map((tag) => (
-          <li class="badge badge-primary badge-ghost">
-            <a href={`/tags/${tag}`}>#{tag}</a>
-          </li>
-        ))
-      }
-    </ul>
+    <Sheet>
+      {cover && <Cover {...cover} />}
+      <div class="prose prose-lg max-w-[68ch] mx-auto px-5 pt-10">
+        <slot />
+      </div>
+      <div class="max-w-[68ch] mx-auto px-5 py-10">
+        {tags.length > 0 && <TagList tags={tags} />}
+      </div>
+    </Sheet>
   </article>
 </BaseLayout>

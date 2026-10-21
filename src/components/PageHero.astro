@@ -1,0 +1,23 @@
+---
+type Label = { text: string; datetime?: string };
+type Props = { title: string; labels?: Label[] };
+
+const { title, labels = [] } = Astro.props;
+---
+
+<div class="max-w-240 mx-auto pt-8 pb-12">
+  {
+    labels.length > 0 && (
+      <ul class="flex flex-wrap gap-2">
+        {labels.map(({ text, datetime }) => (
+          <li class="px-2.5 py-1 bg-on-frame text-frame text-[0.8125rem] font-bold uppercase tracking-[0.06em] tabular-nums">
+            {datetime ? <time datetime={datetime}>{text}</time> : text}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <h1 class="font-condensed mt-5 max-w-[18ch] text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.95] tracking-[-0.015em] text-balance">
+    {title}
+  </h1>
+</div>

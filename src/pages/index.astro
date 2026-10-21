@@ -1,22 +1,25 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Sheet from "../components/Sheet.astro";
 ---
 
 <BaseLayout pageTitle="Aro Andriamaro">
-  <section>
-    <h1>Salut, moi c&apos;est Aro.</h1>
-    <p>
-      Je suis <em>développeur web</em> basé à <em>Lyon</em>. J'écris des
-      <a class="link link-primary" href="/blog/">articles sur le dev web</a> et d'autres trucs.
-    </p>
+  <PageHero title="Salut, moi c'est Aro." />
+  <Sheet>
+    <div class="prose prose-lg max-w-[68ch] mx-auto px-5 py-10">
+      <p>
+        Je suis <em>développeur web</em> basé à <em>Lyon</em>. J'écris des
+        <a href="/blog/">articles sur le dev web</a> et d'autres trucs.
+      </p>
 
-    <p>
-      Je construis en ce moment <a
-        class="link link-primary"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://app.cosyreader.com">Cosy Reader</a
-      >, une plateforme pour lire du contenu sur internet.
-    </p>
-  </section>
+      <p>
+        Je construis en ce moment <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://app.cosyreader.com">Cosy Reader</a
+        >, une plateforme pour lire du contenu sur internet.
+      </p>
+    </div>
+  </Sheet>
 </BaseLayout>

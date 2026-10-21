@@ -1,42 +1,37 @@
 ---
-
+const links = [
+  { href: "https://bsky.app/profile/aroandriamaro.com", label: "Bluesky", external: true },
+  { href: "https://www.github.com/notAro14", label: "Github", external: true },
+  { href: "https://www.linkedin.com/in/aroandria", label: "LinkedIn", external: true },
+  { href: "/rss.xml", label: "RSS", external: false },
+];
 ---
 
-<footer class="flex items-center h-28">
-  <div class="flex items-center gap-4">
-    <a
-      class="link focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
-      rel="noopener noreferrer"
-      target="_blank"
-      href="https://bsky.app/profile/aroandriamaro.com">Bluesky</a
-    >
-    <a
-      rel="noopener noreferrer"
-      target="_blank"
-      class="link focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
-      href="https://www.github.com/notAro14">Github</a
-    >
-    <a
-      class="link focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
-      rel="noopener noreferrer"
-      target="_blank"
-      href="https://www.linkedin.com/in/aroandria">LinkedIn</a
-    >
-    <a class="link focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" href="/rss.xml">RSS</a>
-    <a
-      class="focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
-      rel="noopener noreferrer"
-      target="_blank"
-      title="Valider mon flux RSS"
-      href="https://validator.w3.org/feed/check.cgi?url=https%3A%2F%2Fwww.aroandriamaro.com%2Frss.xml"
-      ><img
-        src="/valid-rss.png"
-        alt="Valid RSS"
-        width="88"
-        height="31"
-        loading="lazy"
-        class="align-middle"
-      /></a
-    >
-  </div>
+<footer class="w-[min(60rem,calc(100%-2rem))] mx-auto py-12 flex flex-wrap items-center gap-6 font-bold">
+  {
+    links.map(({ href, label, external }) => (
+      <a
+        class="underline-grow py-1 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-on-frame"
+        href={href}
+        {...(external && { rel: "noopener noreferrer", target: "_blank" })}
+      >
+        {label}
+      </a>
+    ))
+  }
+  <a
+    class="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-on-frame"
+    rel="noopener noreferrer"
+    target="_blank"
+    title="Valider mon flux RSS"
+    href="https://validator.w3.org/feed/check.cgi?url=https%3A%2F%2Fwww.aroandriamaro.com%2Frss.xml"
+    ><img
+      src="/valid-rss.png"
+      alt="Valid RSS"
+      width="88"
+      height="31"
+      loading="lazy"
+      class="align-middle"
+    /></a
+  >
 </footer>

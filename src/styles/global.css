@@ -1,7 +1,141 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@plugin "daisyui" {
-  themes: garden --default, dracula --prefersdark;
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+
+  /* Thème « Caution » : cadre jaune, feuille de lecture claire, encre noire */
+  --color-frame: oklch(0.8809 0.1806 94.02);
+  --color-on-frame: oklch(0.1776 0 0);
+  --color-sheet: oklch(0.9812 0.008 98.88);
+  --color-ink: oklch(0.1776 0 0);
+  --color-muted: oklch(0.3904 0.0103 91.62);
+  --color-mark: oklch(0.9523 0.0952 98.9);
+  --color-stripe-a: oklch(0.1776 0 0);
+  --color-stripe-b: oklch(0.8809 0.1806 94.02);
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@custom-variant dark (&:where([data-theme=dracula], [data-theme=dracula] *));
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-frame: oklch(0.155 0.004 90);
+    --color-on-frame: oklch(0.8809 0.1806 94.02);
+    --color-sheet: oklch(0.2217 0.0077 95.41);
+    --color-ink: oklch(0.9637 0.0136 92.98);
+    --color-muted: oklch(0.7574 0.0204 90.58);
+    --color-mark: oklch(0.4134 0.0848 94.73);
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+@layer components {
+  /* Ruban de chantier */
+  .tape {
+    height: 14px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-stripe-a) 0 14px,
+      var(--color-stripe-b) 14px 28px
+    );
+  }
+
+  .font-condensed {
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    font-weight: 800;
+  }
+
+  /* Soulignement qui se déploie au survol, plein sur la page courante */
+  .underline-grow {
+    background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 3px;
+    transition: background-size 200ms var(--ease-out-quint);
+  }
+
+  .underline-grow[aria-current="page"] {
+    background-size: 100% 3px;
+  }
+
+  @media (hover: hover) {
+    .underline-grow:hover {
+      background-size: 100% 3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .underline-grow {
+      transition: none;
+    }
+  }
+}
+
+/* Typographie des articles, posée sur la feuille */
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-stripe-b);
+  --tw-prose-bullets: var(--color-ink);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-hr: var(--color-ink);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-th-borders: var(--color-ink);
+  --tw-prose-td-borders: var(--color-muted);
+}
+
+.prose :is(h2, h3) {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.prose h2 {
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.prose a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: background-color 150ms ease-out;
+}
+
+@media (hover: hover) {
+  .prose a:hover {
+    background: var(--color-mark);
+  }
+}
+
+.prose :not(pre) > code {
+  padding: 1px 6px;
+  background: var(--color-mark);
+  font-weight: 600;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
+.prose hr {
+  height: 10px;
+  border: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-stripe-a) 0 10px,
+    var(--color-stripe-b) 10px 20px
+  );
+}
+
+.prose .expressive-code .frame {
+  border-radius: 0;
+  border: 3px solid var(--color-stripe-a);
+}
