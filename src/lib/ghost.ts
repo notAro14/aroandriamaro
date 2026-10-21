@@ -1,10 +1,5 @@
 import GhostContentAPI from "@tryghost/content-api";
-
-const { GHOST_API_URL, GHOST_CONTENT_API_KEY } = import.meta.env;
-
-if (!GHOST_API_URL || !GHOST_CONTENT_API_KEY) {
-  throw new Error("GHOST_API_URL et GHOST_CONTENT_API_KEY doivent être définies dans .env");
-}
+import { GHOST_API_URL, GHOST_CONTENT_API_KEY } from "astro:env/server";
 
 const ghost = new GhostContentAPI({
   url: GHOST_API_URL,

@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 import expressiveCode from "astro-expressive-code";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import tailwindcss from "@tailwindcss/vite";
@@ -21,6 +21,12 @@ export default defineConfig({
       },
     },
   }), mdx(), sitemap()],
+  env: {
+    schema: {
+      GHOST_API_URL: envField.string({ context: "server", access: "secret", url: true }),
+      GHOST_CONTENT_API_KEY: envField.string({ context: "server", access: "secret" }),
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
