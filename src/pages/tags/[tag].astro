@@ -29,6 +29,15 @@ const { posts } = Astro.props;
   <h1>{tag}</h1>
   <p>Posts tagged with {tag}</p>
   <div class="flex flex-col not-prose gap-6">
-    {posts.map((post) => <PostCard post={post} />)}
+    {posts.map((post) => (
+      <PostCard
+        post={{
+          title: post.data.title,
+          excerpt: post.data.description,
+          pubDate: post.data.pubDate,
+          href: `/posts/${post.id}/`,
+        }}
+      />
+    ))}
   </div>
 </BaseLayout>

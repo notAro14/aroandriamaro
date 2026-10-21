@@ -1,14 +1,21 @@
 ---
+import type { BlogPost } from "../lib/blog";
+
+type Props = { post: BlogPost };
+
 const { post } = Astro.props;
 ---
 
 <article class="flex flex-col sm:flex-row sm:gap-4">
-  <time class="shrink-0 sm:w-32 tabular-nums" datetime={post.data.pubDate}>
-    {new Date(post.data.pubDate).toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" })}
+  <time class="shrink-0 sm:w-32 tabular-nums" datetime={post.pubDate.toISOString()}>
+    {post.pubDate.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" })}
   </time>
-  <h2>
-    <a class="link link-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" href={`/posts/${post.id}`}
-      >{post.data.title}</a
-    >
-  </h2>
+  <div class="flex flex-col gap-1">
+    <h2>
+      <a class="link link-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded" href={post.href}
+        >{post.title}</a
+      >
+    </h2>
+    {post.excerpt && <p class="text-sm opacity-80 line-clamp-2">{post.excerpt}</p>}
+  </div>
 </article>

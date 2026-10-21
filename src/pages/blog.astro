@@ -1,8 +1,8 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostCard from "../components/PostCard.astro";
-const allPosts = await getCollection("posts");
+import { getAllPosts } from "../lib/blog";
+const allPosts = await getAllPosts();
 ---
 
 <BaseLayout pageTitle="Aro Andriamaro | Blog">
@@ -11,11 +11,7 @@ const allPosts = await getCollection("posts");
     <p>Aucun article pour le moment.</p>
   ) : (
     <div class="flex flex-col not-prose gap-4">
-      {
-        [...allPosts]
-          .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-          .map((post) => <PostCard post={post} />)
-      }
+      {allPosts.map((post) => <PostCard post={post} />)}
     </div>
   )}
 </BaseLayout>

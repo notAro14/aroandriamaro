@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getGhostPosts } from "../../lib/ghost";
+import "../../styles/ghost.css";
+
+export async function getStaticPaths() {
+  const posts = await getGhostPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const description = post.meta_description ?? post.custom_excerpt ?? post.excerpt;
+const ogImage = post.og_image ?? post.feature_image ?? undefined;
+const canonical = new URL(`/blog/${post.slug}/`, Astro.site).href;
+---
+
+<BaseLayout
+  pageTitle={post.meta_title ?? post.title}
+  description={description}
+  ogImage={ogImage}
+  canonical={canonical}
+>
+  <article>
+    <time class="text-xs tabular-nums" datetime={post.published_at}
+      >{
+        new Date(post.published_at ?? "").toLocaleDateString("fr-FR", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        })
+      }</time
+    >
+    <h1>{post.title}</h1>
+
+    {/* Image distante (Ghost, Unsplash…) : servie telle quelle, Ghost gère déjà les tailles */}
+    {post.feature_image && (
+      <figure class="flex flex-col items-center">
+        <img
+          class="rounded-lg max-w-full mx-auto mt-6"
+          src={post.feature_image}
+          alt={post.feature_image_alt ?? ""}
+          loading="eager"
+        />
+        {post.feature_image_caption && <figcaption class="self-end" set:html={post.feature_image_caption} />}
+      </figure>
+    )}
+
+    <Fragment set:html={post.html} />
+  </article>
+</BaseLayout>
